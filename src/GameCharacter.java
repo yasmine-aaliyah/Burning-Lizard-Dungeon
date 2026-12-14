@@ -1,4 +1,4 @@
-public class GameCharacter {
+public abstract class GameCharacter {
     // fields: what it knows (private = the "-" on my diagram)
     private String name;
     private String description;
