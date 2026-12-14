@@ -1,0 +1,44 @@
+public class GameCharacter {
+    // fields: what it knows (private = the "-" on my diagram)
+    private String name;
+    private String description;
+    private int hitPoints;
+    private int attack;
+    private int str;
+    private int dex;
+    private int wis;
+    private int cha;
+    private int maxHitPoints;
+
+    // constructor: runs when a new Game Character is made
+    public GameCharacter(String name, String description, int maxHitPoints, int str, int dex, int wis, int cha, int attack) {
+        this.name = name;
+        this.description = description;
+        this.maxHitPoints = maxHitPoints;
+        this.hitPoints = maxHitPoints;
+        this.str = str;
+        this.dex = dex;
+        this.wis = wis;
+        this.cha = cha;
+        this.attack = attack;
+    }
+
+    // method: what it does (public = the "+")
+    public boolean isAlive() {
+        return hitPoints > 0;
+    }
+
+    public void takeDamage(int damage) {
+        hitPoints = hitPoints - damage;
+        if (hitPoints < 0) {
+            hitPoints = 0;
+        }
+        if (!isAlive()) {
+            System.out.println(name + " has been killed.");
+        }
+    }
+
+    public void dealDamage(GameCharacter target) {
+        target.takeDamage(attack);
+    }
+}
