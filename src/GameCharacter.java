@@ -57,4 +57,8 @@ public abstract class GameCharacter {
     public int getWis() {
         return wis;
     }
+
+    public int getDex() {
+        return dex;
+    }
 }
