@@ -53,4 +53,8 @@ public abstract class GameCharacter {
     public String getName() {
         return name;
     }
+
+    public int getWis() {
+        return wis;
+    }
 }
