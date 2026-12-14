@@ -14,7 +14,16 @@ public class Priest extends Player {
             healingQuota = healingQuota - 1;
         }
         else {
-            System.out.println("God is asking you to stop picking a fight as a priest!");
+            System.out.println("God is asking you to stop picking a fight as a priest.");
+        }
+    }
+
+    @Override
+    public void dealDamage(GameCharacter target) {
+        System.out.println(getName() + " yells \"FOR MY LORD!\" and smacks " + target.getName() + " with holy light. Somewhere above, the heavens quiver.");
+        target.takeDamage(getAttack() + getWis() / 4);
+        if (Math.random() < 0.25) {
+            System.out.println("God is asking you to stop dragging His name in a fight.");
         }
     }
 }
