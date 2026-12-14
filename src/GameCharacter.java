@@ -41,4 +41,16 @@ public class GameCharacter {
     public void dealDamage(GameCharacter target) {
         target.takeDamage(attack);
     }
+
+    public int getAttack() {
+        return attack;
+    }
+
+    public int getStr() {
+        return str;
+    }
+
+    public String getName() {
+        return name;
+    }
 }
