@@ -33,6 +33,7 @@ public abstract class GameCharacter {
         if (hitPoints < 0) {
             hitPoints = 0;
         }
+        System.out.println(getName() + " takes " + damage + " damage!");
         if (!isAlive()) {
             System.out.println(name + " has been killed.");
         }
@@ -74,5 +75,17 @@ public abstract class GameCharacter {
 
     public int getCha() {
         return cha;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public int getHitPoints() {
+        return hitPoints;
+    }
+
+    public int getMaxHitPoints() {
+        return maxHitPoints;
     }
 }
