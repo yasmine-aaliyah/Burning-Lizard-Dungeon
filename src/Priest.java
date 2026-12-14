@@ -9,8 +9,14 @@ public class Priest extends Player {
     @Override
     public void useAbility(GameCharacter target) {
         if (healingQuota > 0) {
-            System.out.println(getName() + " cleanses themselves from the evil stench of the earth.");
-            heal(getWis()/2);
+            if (target instanceof Undead) {
+                System.out.println("Holy light burns " + target.getName() + ", abomination of evil!");
+                target.takeDamage(getAttack() + getWis() / 2);
+            }
+            else {
+                System.out.println(getName() + " cleanses themselves from the evil stench of the earth.");
+                heal(getWis() / 2);
+            }
             healingQuota = healingQuota - 1;
         }
         else {

@@ -1,4 +1,4 @@
-public class Zombie extends Enemy {
+public class Zombie extends Enemy implements Undead {
 
     public Zombie() {
         super("ZIZI the Zombie", "A shambling corpse lurches toward you, groaning. Something rotten fell off its head on the way, good thing you have the part it lost!", 22, 14, 6, 8, 8, 4);
