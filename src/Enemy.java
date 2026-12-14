@@ -4,5 +4,5 @@ public abstract class Enemy extends GameCharacter {
         super(name, description, maxHitPoints, str, dex, wis, cha, attack);
     }
 
-    public abstract void takeTurn(GameCharacter target);
+    public abstract void takeTurn(Player target);
 }

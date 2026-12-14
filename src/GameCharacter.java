@@ -71,4 +71,8 @@ public abstract class GameCharacter {
         int healed = hitPoints - hpBefore;
         System.out.println(getName() + " recovers " + healed + " HP!");
     }
+
+    public int getCha() {
+        return cha;
+    }
 }
