@@ -2,7 +2,7 @@ public class Mage extends Player {
     private int spellSlots;
 
     public Mage(String name) {
-        super(name, "A scholar of Arcane who spent years studying under Merlin. They can bend fire and force to their will, but their knees crack climbing up the stairs. Huff, huff, huff, this is why they learn levitation.", 20, 8, 10, 20, 12, 8);
+        super(name, "A scholar of Arcane who spent years studying under Merlin. They can bend fire and force to their will, but their knees crack climbing up the stairs. Huff, huff, huff, this is why they learn levitation.", 20, 8, 10, 20, 13, 8);
         this.spellSlots = 3;
     }
 
