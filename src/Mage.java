@@ -10,7 +10,7 @@ public class Mage extends Player {
     public void useAbility(GameCharacter target) {
         if (spellSlots > 0) {
             System.out.println(getName() + " sends a fireball to " + target.getName() + " and burns their hair to crisp!");
-            target.takeDamage(getAttack() + getWis()/2);
+            target.takeDamage(getAttack() + getWis()/2, "fire");
             spellSlots = spellSlots - 1;
         }
         else {

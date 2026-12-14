@@ -88,4 +88,8 @@ public abstract class GameCharacter {
     public int getMaxHitPoints() {
         return maxHitPoints;
     }
+
+    public void takeDamage(int damage, String damageType) {
+        takeDamage(damage);
+    }
 }
