@@ -61,4 +61,14 @@ public abstract class GameCharacter {
     public int getDex() {
         return dex;
     }
+
+    public void heal(int amount) {
+        int hpBefore = hitPoints;
+        hitPoints = hitPoints + amount;
+        if (hitPoints > maxHitPoints) {
+            hitPoints = maxHitPoints;
+        }
+        int healed = hitPoints - hpBefore;
+        System.out.println(getName() + " recovers " + healed + " HP!");
+    }
 }
