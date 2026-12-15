@@ -2,7 +2,7 @@ import java.util.ArrayList;
 public class Room {
     private String name;
     private String description;
-    private int trapDamage;
+    private ArrayList<Trap> traps;
     private int gold;
     private ArrayList<Item> loot;
     private ArrayList<Room> doors;
@@ -13,6 +13,7 @@ public class Room {
         this.description = description;
         this.loot = new ArrayList<>();
         this.doors = new ArrayList<>();
+        this.traps = new ArrayList<>();
     }
 
     public String getName() {
@@ -31,10 +32,6 @@ public class Room {
         this.enemy = enemy;
     }
 
-    public void setTrapDamage(int trapDamage) {
-        this.trapDamage = trapDamage;
-    }
-
     public void setGold(int gold) {
         this.gold = gold;
     }
@@ -49,11 +46,17 @@ public class Room {
 
     public void enter(Player player) {
         System.out.println("You've entered " + getName() + ". " + getDescription());
-        if (trapDamage > 0) {
-            System.out.println("You've walked into a trap!");
-            player.takeDamage(trapDamage);
-            setTrapDamage(0);
+        for (Trap trap : traps) {
+            System.out.println(trap.getDescription());
+            player.takeDamage(trap.getDamage());
+            if (trap.getGoldChange() > 0) {
+                player.addGold(trap.getGoldChange());
+            }
+            else if (trap.getGoldChange() < 0) {
+                player.spendGold(-trap.getGoldChange());
+            }
         }
+        traps.clear();
     }
 
     public void lootRoom (Player player) {
@@ -89,5 +92,9 @@ public class Room {
 
     public int getDoorCount() {
         return doors.size();
+    }
+
+    public void addTrap(Trap trap) {
+        traps.add(trap);
     }
 }

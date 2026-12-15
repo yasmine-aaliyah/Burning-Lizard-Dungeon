@@ -9,6 +9,7 @@ public class Potion extends Item {
     @Override
     public void use(Player player) {
         System.out.println("You drank a health potion!");
+        System.out.println(getDescription());
         player.heal(healAmount);
     }
 }

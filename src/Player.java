@@ -94,4 +94,8 @@ public abstract class Player extends GameCharacter {
             inventory.remove(index);
         }
     }
+
+    public int getInventorySize() {
+        return inventory.size();
+    }
 }
