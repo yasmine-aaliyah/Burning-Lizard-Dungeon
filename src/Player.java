@@ -1,5 +1,6 @@
 public abstract class Player extends GameCharacter {
     private int gold;
+    private Weapon equippedWeapon;
 
     public Player(String name, String description, int maxHitPoints, int str, int dex, int wis, int cha, int attack) {
         super(name, description, maxHitPoints, str, dex, wis, cha, attack);
@@ -30,6 +31,22 @@ public abstract class Player extends GameCharacter {
             return true;
         } else {
             return false;
+        }
+    }
+
+    public void equipWeapon(Weapon weapon) {
+        this.equippedWeapon = weapon;
+        System.out.println("You equip the " + weapon.getName() + "!");
+    }
+
+    @Override
+    public void dealDamage(GameCharacter target) {
+        if (equippedWeapon != null) {
+            System.out.println("You swing your " + equippedWeapon.getName() + "!");
+            target.takeDamage(getAttack() + equippedWeapon.getDamage(), equippedWeapon.getDamageType());
+        }
+        else {
+            super.dealDamage(target);
         }
     }
 }
