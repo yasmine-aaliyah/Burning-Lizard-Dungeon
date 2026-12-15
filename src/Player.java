@@ -1,6 +1,7 @@
 public abstract class Player extends GameCharacter {
     private int gold;
     private Weapon equippedWeapon;
+    private Armor equippedArmor;
 
     public Player(String name, String description, int maxHitPoints, int str, int dex, int wis, int cha, int attack) {
         super(name, description, maxHitPoints, str, dex, wis, cha, attack);
@@ -48,5 +49,21 @@ public abstract class Player extends GameCharacter {
         else {
             super.dealDamage(target);
         }
+    }
+
+    public void equipArmor(Armor armor) {
+        this.equippedArmor = armor;
+        System.out.println("You equip the " + armor.getName() + "!");
+    }
+
+    @Override
+    public void takeDamage(int damage) {
+        if (equippedArmor != null) {
+            damage = damage - equippedArmor.getDefense();
+            if (damage < 1) {
+                damage = 1;
+            }
+        }
+        super.takeDamage(damage);
     }
 }
