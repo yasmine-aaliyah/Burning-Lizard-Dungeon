@@ -5,7 +5,7 @@ public class Room {
     private ArrayList<Trap> traps;
     private int gold;
     private ArrayList<Item> loot;
-    private ArrayList<Room> doors;
+    private ArrayList<Door> doors;
     private Enemy enemy;
 
     public Room(String name, String description) {
@@ -40,8 +40,8 @@ public class Room {
         loot.add(item);
     }
 
-    public void addDoor(Room room) {
-        doors.add(room);
+    public void addDoor(Room destination, String description) {
+        doors.add(new Door(destination, description));
     }
 
     public void enter(Player player) {
@@ -81,13 +81,13 @@ public class Room {
         else {
             System.out.println("Doors: ");
             for (int i = 0; i < doors.size(); i++) {
-                System.out.println((i + 1) + ". " + doors.get(i).getName());
+                System.out.println((i + 1) + ". " + doors.get(i).getDescription());
             }
         }
     }
 
     public Room getDoor(int index) {
-        return doors.get(index);
+        return doors.get(index).getDestination();
     }
 
     public int getDoorCount() {

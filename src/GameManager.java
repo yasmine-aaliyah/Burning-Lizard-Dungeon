@@ -74,25 +74,25 @@ public class GameManager {
 
         Room exit = new Exit();
 
-        start.addDoor(hallway);
-        hallway.addDoor(goblinRoom);
-        goblinRoom.addDoor(hallway);
-        goblinRoom.addDoor(skeletonRoom);
-        goblinRoom.addDoor(dragonLair);
-        hallway.addDoor(skeletonRoom);
-        skeletonRoom.addDoor(hallway);
-        skeletonRoom.addDoor(goblinRoom);
-        skeletonRoom.addDoor(zombieRoom);
-        skeletonRoom.addDoor(dragonLair);
-        hallway.addDoor(zombieRoom);
-        zombieRoom.addDoor(hallway);
-        zombieRoom.addDoor(skeletonRoom);
-        zombieRoom.addDoor(dragonLair);
-        hallway.addDoor(dragonLair);
-        dragonLair.addDoor(goblinRoom);
-        dragonLair.addDoor(skeletonRoom);
-        dragonLair.addDoor(zombieRoom);
-        dragonLair.addDoor(exit);
+        start.addDoor(hallway, "A rusty iron door, slightly ajar. Beyond it, a long dark corridor. It's quiet. Too quiet.");
+        hallway.addDoor(goblinRoom, "A small, green, wooden door. It's old, creaky, and damp to touch.");
+        goblinRoom.addDoor(hallway, "A plain wooden door leading back to the corridor. There are a lot of tiny footprints going in and out of it.");
+        goblinRoom.addDoor(skeletonRoom, "A rusted gate with an opened padlock hanging off it. Did Gobi tried to steal the gate too?");
+        goblinRoom.addDoor(dragonLair, "A massive iron door behind a pile of junk. Gobi has stacked his treasured as far away as possible from it.");
+        hallway.addDoor(skeletonRoom, "A rusty barred gate stood tall. You can hear something rattles behind it.");
+        skeletonRoom.addDoor(hallway, "A plain door behind the guard post was ajar. You can see the lond, dark corridor of the hallway.");
+        skeletonRoom.addDoor(goblinRoom, "A small, green, wooden door with a crooked handle. Someone has scratched 'KEEP OUT' into it.");
+        skeletonRoom.addDoor(zombieRoom, "A stone slab of a door, half covered by an old 'RESTRICTED' sign. The smell gets worse the closer you get.");
+        skeletonRoom.addDoor(dragonLair, "A huge iron door looms behind the rusted gate. Hanging on it was a very old sign that says 'DO NOT ENTER.'");
+        hallway.addDoor(zombieRoom, "A heavy stone door carved with beautiful carvings. A weird, musty smell creeps out from underneath.");
+        zombieRoom.addDoor(hallway, "A heavy door leading back to the hallway. Compared to this place, even the trap corridor sounds nice.");
+        zombieRoom.addDoor(skeletonRoom, "An old iron gate with bars that bent outward. You hear a faint rattle, like someone shuffling cards.");
+        zombieRoom.addDoor(dragonLair, "A tall iron door at the back of one of the crypt. The stone around it has cracked from the heat seeping underneath.");
+        hallway.addDoor(dragonLair, "A huge iron door at the very end of the corridor. It's warm to the touch, and there's a faint glow under it. Surely nothing bad is behind a glowing door.");
+        dragonLair.addDoor(goblinRoom, "A small green door, scorched black around the edges.");
+        dragonLair.addDoor(skeletonRoom, "A rusty gate across the cavern, its edges glowed red from the heat. A tired voice behind it mutters 'halt' to no one.");
+        dragonLair.addDoor(zombieRoom, "A heavy stone door in the far wall, it was the only cool spot in the whole cavern. It smells like something died in there.");
+        dragonLair.addDoor(exit, "A narrow crack in the cavern wall, with daylight seeping through the opening from the other side. It was the first daylight you've seen in forever.");
 
         currentRoom = start;
     }
