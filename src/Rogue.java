@@ -9,4 +9,9 @@ public class Rogue extends Player {
         System.out.println(getName() + " vanishes from sight and stabs " + target.getName() + " from behind!");
         target.takeDamage(getAttack() + getDex()/2);
     }
+
+    @Override
+    public String getAbilityName() {
+        return "Sneak Attack";
+    }
 }

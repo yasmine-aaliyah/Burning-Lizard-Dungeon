@@ -35,8 +35,12 @@ public abstract class GameCharacter {
         }
         System.out.println(getName() + " takes " + damage + " damage!");
         if (!isAlive()) {
-            System.out.println(name + " has been killed.");
+            announceDeath();
         }
+    }
+
+    public void announceDeath() {
+        System.out.println(name + " has been killed.");
     }
 
     public void dealDamage(GameCharacter target) {

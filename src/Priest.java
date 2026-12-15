@@ -32,5 +32,10 @@ public class Priest extends Player {
             System.out.println("God is asking you to stop dragging His name in a fight.");
         }
     }
+
+    @Override
+    public String getAbilityName() {
+        return "Prayer (" + healingQuota + " left)";
+    }
 }
 

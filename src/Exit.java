@@ -6,7 +6,7 @@ public class Exit extends Room {
 
     @Override
     public void enter(Player player) {
-        System.out.println("Congratulations " + player.getName() + ", you've escaped the Burning Lizard Dungeon! You are now entering the Freezing Mountain Range.");
+        System.out.println("Congratulations " + player.getName() + ", you've escaped the Burning Lizard Dungeon! You escaped with " + player.getGold() + " gold! You are now entering the Freezing Mountain Range.");
         System.out.println(getDescription() + " The fresh mountain air fills your lungs. You feel alive again.");
         player.heal(player.getMaxHitPoints());
         System.out.println("The freezing wind bites at you...");

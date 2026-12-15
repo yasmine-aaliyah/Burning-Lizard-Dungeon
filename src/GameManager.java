@@ -133,18 +133,27 @@ public class GameManager {
 
     private void roomMenu() {
         while (true) {
-            System.out.println("What do you do?\n1. Search the room\n2. Check your bag\n3. Choose a door");
-            int choice = getChoice(3);
+            System.out.println("What do you do?\n1. Search the room\n2. Check your bag\n3. Choose a door\n4. Use an Item");
+            int choice = getChoice(4);
             if (choice == 1) {
                 currentRoom.lootRoom(player);
-            } else if (choice == 2) {
+            }
+            else if (choice == 2) {
                 player.showInventory();
-            } else {
+            }
+            else if (choice == 3 ) {
                 currentRoom.showDoors();
                 int door = getChoice(currentRoom.getDoorCount());
                 previousRoom = currentRoom;
                 currentRoom = currentRoom.getDoor(door - 1);
                 return;
+            }
+            else {
+                player.showInventory();
+                if (player.getInventorySize() > 0) {
+                    int item = getChoice(player.getInventorySize());
+                    player.useItem(item - 1);
+                }
             }
         }
     }
@@ -182,7 +191,7 @@ public class GameManager {
         while (player.isAlive() && enemy.isAlive()) {
             System.out.println("You: " + player.getHitPoints() + "/" + player.getMaxHitPoints() + " HP | "
                     + enemy.getName() + ": " + enemy.getHitPoints() + "/" + enemy.getMaxHitPoints() + " HP");
-            System.out.println("Menu:\n1. Attack\n2. Use Ability\n3. Use Item\n4. Run");
+            System.out.println("Menu:\n1. Attack\n2. " + player.getAbilityName() + "\n3. Use Item\n4. Run");
             int choice = getChoice(4);
             if (choice == 1) {
                 player.dealDamage(enemy);

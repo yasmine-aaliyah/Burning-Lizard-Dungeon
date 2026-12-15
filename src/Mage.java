@@ -17,4 +17,9 @@ public class Mage extends Player {
             System.out.println("You're out of spellslots!");
         }
     }
+
+    @Override
+    public String getAbilityName() {
+        return "Fireball (" + spellSlots + " left)";
+    }
 }

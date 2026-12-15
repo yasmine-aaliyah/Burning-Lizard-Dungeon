@@ -38,4 +38,9 @@ public class Skeleton extends Enemy implements Undead {
             }
         }
     }
+
+    @Override
+    public void announceDeath() {
+        System.out.println("Soki collapses into a pile of bones... for now.");
+    }
 }

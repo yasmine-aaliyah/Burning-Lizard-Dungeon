@@ -17,4 +17,9 @@ public class Paladin extends Player {
             System.out.println("You've abused too much of The Twelve Peers' graces!");
         }
     }
+
+    @Override
+    public String getAbilityName() {
+        return "Smite (" + smiteCharges + " left)";
+    }
 }

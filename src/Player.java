@@ -12,6 +12,7 @@ public abstract class Player extends GameCharacter {
     }
 
     public abstract void useAbility(GameCharacter target);
+    public abstract String getAbilityName();
 
     public int rollPersuasion() {
         int roll = (int)(Math.random() * 20) + 1;
@@ -97,5 +98,10 @@ public abstract class Player extends GameCharacter {
 
     public int getInventorySize() {
         return inventory.size();
+    }
+
+    @Override
+    public void announceDeath() {
+        System.out.println("You have been killed!");
     }
 }
