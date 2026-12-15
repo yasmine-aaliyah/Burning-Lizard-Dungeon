@@ -48,7 +48,9 @@ public class Room {
         System.out.println("You've entered " + getName() + ". " + getDescription());
         for (Trap trap : traps) {
             System.out.println(trap.getDescription());
-            player.takeDamage(trap.getDamage());
+            if (trap.getDamage() > 0) {
+                player.takeDamage(trap.getDamage());
+            }
             if (trap.getGoldChange() > 0) {
                 player.addGold(trap.getGoldChange());
             }
