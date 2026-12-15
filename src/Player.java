@@ -1,11 +1,14 @@
+import java.util.ArrayList;
 public abstract class Player extends GameCharacter {
     private int gold;
     private Weapon equippedWeapon;
     private Armor equippedArmor;
+    private ArrayList<Item> inventory;
 
     public Player(String name, String description, int maxHitPoints, int str, int dex, int wis, int cha, int attack) {
         super(name, description, maxHitPoints, str, dex, wis, cha, attack);
         this.gold = 0;
+        this.inventory = new ArrayList<>();
     }
 
     public abstract void useAbility(GameCharacter target);
@@ -65,5 +68,30 @@ public abstract class Player extends GameCharacter {
             }
         }
         super.takeDamage(damage);
+    }
+
+    public void addItem(Item item) {
+        inventory.add(item);
+        System.out.println("You put the " + item.getName() + " in your bag.");
+    }
+
+    public void showInventory() {
+        if (inventory.isEmpty()) {
+            System.out.println("Your bag is empty.");
+        }
+        else {
+            System.out.println("Your bag: ");
+            for (int i = 0; i < inventory.size(); i++) {
+                System.out.println((i + 1) + ". " + inventory.get(i).getName());
+            }
+        }
+    }
+
+    public void useItem(int index) {
+        Item item = inventory.get(index);
+        item.use(this);
+        if (item instanceof Potion) {
+            inventory.remove(index);
+        }
     }
 }
