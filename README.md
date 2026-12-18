@@ -117,7 +117,7 @@ Everything is controlled by typing a number and pressing **Enter**. If you type 
 
 ## Class Diagram
 
-
+<img width="745" height="618" alt="Screenshot (530)" src="https://github.com/user-attachments/assets/9e52da90-99dc-4f6e-954e-8c44147cec07" />
 
 ---
 
